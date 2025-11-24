@@ -1,15 +1,16 @@
-const express = require('express');
+import express from "express";
+import productRoutes from "./routes/products.routes.js";
+
 const app = express();
 const PORT = 8001;
 
 app.use(express.json());
 
-// Routes
-const userRoutes = require('./routes/user.routes');
-app.use('/api/users', userRoutes);
+// Product routes
+app.use("/api/products", productRoutes);
 
-app.get('/', (req, res) => {
-  res.send('Hello, World!');
+app.get("/", (req, res) => {
+  res.send("Hello, World!");
 });
 
 app.listen(PORT, () => {
